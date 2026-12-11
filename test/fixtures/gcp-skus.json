@@ -1,0 +1,6 @@
+{"skus":[
+ {"skuId":"01B7-7E2D-ACB7","description":"Nvidia Tesla T4 GPU attached to Spot Preemptible VMs running in Seoul","category":{"serviceDisplayName":"Compute Engine","resourceFamily":"Compute","resourceGroup":"GPU","usageType":"Preemptible"},"serviceRegions":["asia-northeast3"],"pricingInfo":[{"pricingExpression":{"usageUnit":"h","tieredRates":[{"startUsageAmount":0,"unitPrice":{"currencyCode":"USD","units":"0","nanos":140000000}}]}}]},
+ {"skuId":"X1","description":"Nvidia Tesla T4 GPU running in Seoul","category":{"resourceGroup":"GPU","usageType":"OnDemand"},"pricingInfo":[{"pricingExpression":{"usageUnit":"h","tieredRates":[{"startUsageAmount":0,"unitPrice":{"currencyCode":"USD","units":"0","nanos":350000000}}]}}]},
+ {"skuId":"X2","description":"Commitment v1: Nvidia Tesla T4 GPU in Seoul for 1 Year","category":{"resourceGroup":"GPU","usageType":"Commit1Yr"},"pricingInfo":[{"pricingExpression":{"usageUnit":"h","tieredRates":[{"startUsageAmount":0,"unitPrice":{"currencyCode":"USD","units":"0","nanos":220000000}}]}}]},
+ {"skuId":"X3","description":"Spot Preemptible Nvidia H100 80GB GPU running in Americas","category":{"resourceGroup":"GPU","usageType":"Preemptible"},"pricingInfo":[{"pricingExpression":{"usageUnit":"h","tieredRates":[{"startUsageAmount":0,"unitPrice":{"currencyCode":"USD","units":"2","nanos":250000000}}]}}]}
+]}

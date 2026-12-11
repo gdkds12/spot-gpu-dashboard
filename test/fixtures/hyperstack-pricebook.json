@@ -1,0 +1,5 @@
+[{"id":1,"name":"A100-80G-PCIe","value":1.35,"original_value":1.35,"discount_applied":false,"start_time":null,"end_time":null},
+ {"id":2,"name":"A100-80G-PCIe-spot","value":1.08,"original_value":1.08,"discount_applied":false,"start_time":null,"end_time":null},
+ {"id":3,"name":"RTX-A6000-spot","value":0.4,"original_value":0.4,"discount_applied":false,"start_time":null,"end_time":null},
+ {"id":4,"name":"vCPU","value":0.01,"original_value":0.01,"discount_applied":false,"start_time":null,"end_time":null},
+ {"id":5,"name":"Cloud-SSD","value":0.0001,"original_value":0.0001,"discount_applied":false,"start_time":null,"end_time":null}]

@@ -1,0 +1,4 @@
+{"items":[
+ {"partNumber":"B88514","displayName":"Compute - GPU Standard - X7 - Nvidia Tesla V100","metricName":"GPU Per Hour","serviceCategory":"Compute - GPU","currencyCodeLocalizations":[{"currencyCode":"USD","prices":[{"model":"PAY_AS_YOU_GO","value":2.95}]}]},
+ {"partNumber":"B88517","displayName":"Compute - GPU Standard - A10","metricName":"GPU Per Hour","serviceCategory":"Compute - GPU","currencyCodeLocalizations":[{"currencyCode":"USD","prices":[{"model":"PAY_AS_YOU_GO","value":2.0}]}]}
+]}

@@ -1,0 +1,7 @@
+{"items":[
+ {"id":"00000000-0000-0000-0000-000000000001","name":"RTX 4090 (24 GB)","gpu_class_type":"community","gpu_count":1,"is_high_demand":true,
+  "prices":[{"priority":"high","price":"0.30"},{"priority":"medium","price":"0.26"},{"priority":"low","price":"0.22"},{"priority":"batch","price":"0.18"}]},
+ {"id":"00000000-0000-0000-0000-000000000002","name":"RTX 3060 (12 GB)","gpu_class_type":"community","gpu_count":1,"is_high_demand":false,
+  "prices":[{"priority":"high","price":"0.08"},{"priority":"batch","price":"0.05"}]},
+ {"id":"00000000-0000-0000-0000-000000000003","name":"Unpriced","gpu_class_type":"community","gpu_count":1,"is_high_demand":false,"prices":[{"priority":"high","price":"0.10"}]}
+]}

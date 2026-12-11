@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- AWS 문서의 DescribeSpotPriceHistory 응답 형식을 따라 만든 예시 (가격은 테스트용 값) -->
+<DescribeSpotPriceHistoryResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15/">
+  <requestId>59dbff89-35bd-4eac-99ed-be587EXAMPLE</requestId>
+  <spotPriceHistorySet>
+    <item><instanceType>g6.xlarge</instanceType><productDescription>Linux/UNIX</productDescription><spotPrice>0.300000</spotPrice><timestamp>2026-12-11T10:00:00.000Z</timestamp><availabilityZone>ap-northeast-2a</availabilityZone></item>
+    <item><instanceType>g6.xlarge</instanceType><productDescription>Linux/UNIX</productDescription><spotPrice>0.280000</spotPrice><timestamp>2026-12-11T09:40:00.000Z</timestamp><availabilityZone>ap-northeast-2c</availabilityZone></item>
+    <item><instanceType>p5.48xlarge</instanceType><productDescription>Linux/UNIX</productDescription><spotPrice>24.000000</spotPrice><timestamp>2026-12-11T08:00:00.000Z</timestamp><availabilityZone>ap-northeast-2b</availabilityZone></item>
+    <item><instanceType>m5.large</instanceType><productDescription>Linux/UNIX</productDescription><spotPrice>0.04</spotPrice><timestamp>2026-12-11T08:00:00.000Z</timestamp><availabilityZone>ap-northeast-2a</availabilityZone></item>
+  </spotPriceHistorySet>
+  <nextToken/>
+</DescribeSpotPriceHistoryResponse>

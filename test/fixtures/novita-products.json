@@ -1,0 +1,11 @@
+{"data":[
+ {"id":"prod-a100-80g","name":"A100-80G","resource_spec":{"gpu":{"name":"A100","memory_gb":80,"min":1,"max":8}},
+  "pricing":{"precision":3,"on_demand":{"base_price":1600,"final_price":1600,"unit":"per_hour"},"spot":{"base_price":1600,"final_price":800,"unit":"per_hour"}},
+  "billing_methods":["postpaid","prepaid","spot"]},
+ {"id":"prod-4090","name":"RTX 4090 24GB","resource_spec":{"gpu":{"name":"RTX 4090","memory_gb":24,"min":1,"max":8}},
+  "pricing":{"precision":3,"spot":{"base_price":350,"final_price":180,"unit":"per_hour"}},"billing_methods":["postpaid","spot"]},
+ {"id":"prod-h100","name":"H100","resource_spec":{"gpu":{"name":"H100","memory_gb":80,"min":1,"max":8}},
+  "pricing":{"precision":3,"spot":null},"billing_methods":["postpaid"]},
+ {"id":"prod-weird","name":"L40S","resource_spec":{"gpu":{"name":"L40S","memory_gb":48}},
+  "pricing":{"precision":0,"spot":{"final_price":90000,"unit":"per_hour"}}}
+]}

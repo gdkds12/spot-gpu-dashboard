@@ -1,0 +1,22 @@
+{
+  "name": "spot-gpu-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "engines": { "node": ">=20.6" },
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init:local": "wrangler d1 migrations apply spot_gpu --local",
+    "db:init:remote": "wrangler d1 migrations apply spot_gpu --remote",
+    "collect": "node --env-file=collector/.env collector/collect.mjs",
+    "collect:dry": "DRY_RUN=1 node collector/collect.mjs",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "aws4fetch": "^1.0.20"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

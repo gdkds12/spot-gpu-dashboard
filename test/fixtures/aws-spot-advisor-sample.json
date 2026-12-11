@@ -1,0 +1,308 @@
+{
+ "ranges": [
+  {
+   "index": 0,
+   "label": "<5%",
+   "dots": 0,
+   "max": 5
+  },
+  {
+   "index": 1,
+   "label": "5-10%",
+   "dots": 1,
+   "max": 11
+  },
+  {
+   "index": 2,
+   "label": "10-15%",
+   "dots": 2,
+   "max": 16
+  },
+  {
+   "index": 3,
+   "label": "15-20%",
+   "dots": 3,
+   "max": 22
+  },
+  {
+   "index": 4,
+   "label": ">20%",
+   "dots": 4,
+   "max": 100
+  }
+ ],
+ "spot_advisor": {
+  "us-east-1": {
+   "Linux": {
+    "g6.24xlarge": {
+     "s": 51,
+     "r": 4
+    },
+    "g4dn.xlarge": {
+     "s": 60,
+     "r": 2
+    },
+    "g6e.4xlarge": {
+     "s": 62,
+     "r": 4
+    },
+    "g5.24xlarge": {
+     "s": 55,
+     "r": 4
+    },
+    "g6.8xlarge": {
+     "s": 45,
+     "r": 4
+    },
+    "g5.16xlarge": {
+     "s": 66,
+     "r": 4
+    },
+    "p4d.24xlarge": {
+     "s": 56,
+     "r": 3
+    },
+    "g6e.2xlarge": {
+     "s": 54,
+     "r": 1
+    },
+    "g4dn.2xlarge": {
+     "s": 61,
+     "r": 4
+    },
+    "g5.12xlarge": {
+     "s": 51,
+     "r": 4
+    },
+    "g6.4xlarge": {
+     "s": 49,
+     "r": 4
+    },
+    "g5.8xlarge": {
+     "s": 58,
+     "r": 4
+    },
+    "g6.xlarge": {
+     "s": 49,
+     "r": 4
+    },
+    "g6e.16xlarge": {
+     "s": 67,
+     "r": 4
+    },
+    "g5.48xlarge": {
+     "s": 57,
+     "r": 4
+    },
+    "g6.12xlarge": {
+     "s": 51,
+     "r": 1
+    },
+    "g6e.xlarge": {
+     "s": 50,
+     "r": 4
+    },
+    "g6.48xlarge": {
+     "s": 51,
+     "r": 3
+    },
+    "g4dn.8xlarge": {
+     "s": 70,
+     "r": 4
+    },
+    "g4dn.12xlarge": {
+     "s": 65,
+     "r": 4
+    },
+    "g6e.12xlarge": {
+     "s": 51,
+     "r": 4
+    },
+    "g5.2xlarge": {
+     "s": 62,
+     "r": 3
+    },
+    "p5.48xlarge": {
+     "s": 57,
+     "r": 0
+    },
+    "g6e.48xlarge": {
+     "s": 59,
+     "r": 2
+    },
+    "p5.4xlarge": {
+     "s": 9,
+     "r": 0
+    },
+    "g4dn.4xlarge": {
+     "s": 68,
+     "r": 4
+    },
+    "g5.xlarge": {
+     "s": 56,
+     "r": 4
+    },
+    "g6e.8xlarge": {
+     "s": 62,
+     "r": 3
+    },
+    "g6e.24xlarge": {
+     "s": 56,
+     "r": 4
+    },
+    "g4dn.16xlarge": {
+     "s": 72,
+     "r": 4
+    },
+    "g6.2xlarge": {
+     "s": 46,
+     "r": 2
+    },
+    "g5.4xlarge": {
+     "s": 58,
+     "r": 4
+    },
+    "g4dn.metal": {
+     "s": 59,
+     "r": 4
+    },
+    "g6.16xlarge": {
+     "s": 61,
+     "r": 2
+    }
+   }
+  },
+  "ap-northeast-2": {
+   "Linux": {
+    "g6e.2xlarge": {
+     "s": 58,
+     "r": 4
+    },
+    "g5.8xlarge": {
+     "s": 76,
+     "r": 3
+    },
+    "g6.12xlarge": {
+     "s": 73,
+     "r": 4
+    },
+    "g4dn.xlarge": {
+     "s": 59,
+     "r": 2
+    },
+    "g4dn.12xlarge": {
+     "s": 49,
+     "r": 4
+    },
+    "g4dn.metal": {
+     "s": 48,
+     "r": 4
+    },
+    "g6.8xlarge": {
+     "s": 84,
+     "r": 1
+    },
+    "g5.24xlarge": {
+     "s": 71,
+     "r": 0
+    },
+    "g4dn.8xlarge": {
+     "s": 81,
+     "r": 4
+    },
+    "g4dn.4xlarge": {
+     "s": 69,
+     "r": 4
+    },
+    "g4dn.16xlarge": {
+     "s": 86,
+     "r": 2
+    },
+    "g5.16xlarge": {
+     "s": 87,
+     "r": 0
+    },
+    "g4dn.2xlarge": {
+     "s": 67,
+     "r": 4
+    },
+    "g6e.12xlarge": {
+     "s": 74,
+     "r": 2
+    },
+    "g6.16xlarge": {
+     "s": 87,
+     "r": 0
+    },
+    "p4d.24xlarge": {
+     "s": 64,
+     "r": 1
+    },
+    "g5.12xlarge": {
+     "s": 66,
+     "r": 1
+    },
+    "g6.4xlarge": {
+     "s": 74,
+     "r": 3
+    },
+    "g6e.48xlarge": {
+     "s": 73,
+     "r": 2
+    },
+    "g5.xlarge": {
+     "s": 65,
+     "r": 1
+    },
+    "g6e.4xlarge": {
+     "s": 64,
+     "r": 4
+    },
+    "g6e.8xlarge": {
+     "s": 78,
+     "r": 4
+    },
+    "g5.48xlarge": {
+     "s": 68,
+     "r": 1
+    },
+    "g6.2xlarge": {
+     "s": 69,
+     "r": 4
+    },
+    "g6.xlarge": {
+     "s": 64,
+     "r": 4
+    },
+    "g6.24xlarge": {
+     "s": 77,
+     "r": 1
+    },
+    "g5.2xlarge": {
+     "s": 71,
+     "r": 0
+    },
+    "g6e.xlarge": {
+     "s": 73,
+     "r": 4
+    },
+    "g5.4xlarge": {
+     "s": 78,
+     "r": 0
+    },
+    "g6.48xlarge": {
+     "s": 78,
+     "r": 1
+    },
+    "g6e.24xlarge": {
+     "s": 78,
+     "r": 4
+    },
+    "g6e.16xlarge": {
+     "s": 85,
+     "r": 0
+    }
+   }
+  }
+ }
+}

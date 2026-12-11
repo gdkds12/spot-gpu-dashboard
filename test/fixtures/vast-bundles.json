@@ -1,0 +1,6 @@
+{"offers":[
+ {"id":1,"gpu_name":"RTX_4090","num_gpus":1,"gpu_ram":24564,"dph_total":0.42,"min_bid":0.21,"geolocation":"Seoul, KR"},
+ {"id":2,"gpu_name":"RTX_4090","num_gpus":1,"gpu_ram":24564,"dph_total":0.40,"min_bid":0.25,"geolocation":"Busan, KR"},
+ {"id":3,"gpu_name":"H100_SXM","num_gpus":8,"gpu_ram":81559,"dph_total":16.0,"min_bid":11.2,"geolocation":"Texas, US"},
+ {"id":4,"gpu_name":"RTX_3090","num_gpus":2,"gpu_ram":24576,"dph_total":0.30,"min_bid":0,"geolocation":"Germany, DE"}
+]}

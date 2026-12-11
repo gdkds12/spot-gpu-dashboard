@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스팟 GPU 가격 비교</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="viz-root">
+  <header class="top">
+    <div>
+      <h1>스팟 GPU 가격 비교</h1>
+      <p class="sub" id="updated">불러오는 중…</p>
+    </div>
+    <div class="jobs" id="jobs" aria-label="클라우드별 수집 상태"></div>
+  </header>
+
+  <section class="filters" aria-label="필터">
+    <label>GPU 모델
+      <select id="f-gpu"><option value="">전체</option></select>
+    </label>
+    <label>최소 VRAM
+      <select id="f-vram">
+        <option value="0">제한 없음</option><option value="16">16GB 이상</option><option value="24">24GB 이상</option>
+        <option value="40">40GB 이상</option><option value="48">48GB 이상</option><option value="80">80GB 이상</option>
+      </select>
+    </label>
+    <label>가격 종류
+      <select id="f-type">
+        <option value="spot">스팟만</option><option value="all">온디맨드 비교용 포함</option>
+      </select>
+    </label>
+    <label>리전·위치 검색
+      <input id="f-region" type="search" placeholder="예: korea, seoul, ap-northeast-2, KR">
+    </label>
+    <label class="check"><input id="f-frac" type="checkbox"> GPU 나눠 쓰는 VM 포함</label>
+    <div class="providers" id="f-providers" aria-label="클라우드"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>GPU별 최저가 비교 <span class="unit">GPU 1개 · 1시간 · USD</span></h2>
+      <p class="hint">칸을 누르면 아래 표가 그 GPU와 클라우드로 좁혀집니다. 가장 싼 칸은 굵게 표시됩니다.</p>
+    </div>
+    <div class="scroll"><table class="matrix" id="matrix"></table></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>가격 추이 <span class="unit">시간별 최저가 · GPU 1개 · USD</span></h2>
+      <div class="inline">
+        <select id="h-gpu" aria-label="추이 GPU"></select>
+        <select id="h-days" aria-label="기간">
+          <option value="7">7일</option><option value="30" selected>30일</option><option value="90">90일</option>
+        </select>
+      </div>
+    </div>
+    <div id="chart" class="chart"></div>
+    <div id="legend" class="legend"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>전체 상품 <span class="unit" id="count"></span></h2>
+      <p class="hint">열 제목을 누르면 정렬됩니다. 'GPU만' 표시가 붙은 가격(SaladCloud, Google Cloud)은 CPU·메모리 요금이 따로 붙습니다.</p>
+    </div>
+    <div class="scroll"><table class="offers" id="offers"></table></div>
+    <button id="more" class="more" hidden>더 보기</button>
+  </section>
+
+  <footer class="foot">
+    스팟 가격은 언제든 바뀌고, 용량이 회수되면 인스턴스가 중단될 수 있습니다. 가격이 표시돼도 그 리전에 재고가 있다는 뜻은 아닙니다.
+  </footer>
+  <div id="tip" class="tip" role="tooltip" hidden></div>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{"instance_types":[
+ {"cloud":"hyperstack","shade_instance_type":"A6000","hourly_price":100,"num_gpus":1,"gpu_type":"A6000",
+  "configuration":{"gpu_type":"A6000","num_gpus":1,"vram_per_gpu_in_gb":48},
+  "availability":[{"region":"canada-1","display_name":"Canada 1","available":true,"rental_type":"on_demand","hourly_price":"100"},
+                  {"region":"canada-1","display_name":"Canada 1","available":true,"rental_type":"spot","hourly_price":"60"}]},
+ {"cloud":"crusoe","shade_instance_type":"H100x8","hourly_price":2400,"num_gpus":8,"gpu_type":"H100",
+  "configuration":{"gpu_type":"H100","num_gpus":8,"vram_per_gpu_in_gb":80},
+  "availability":[{"region":"us-east1","display_name":"US East 1","available":false,"rental_type":"spot","hourly_price":"1200"},
+                  {"region":"us-west1","display_name":"US West 1","available":true,"rental_type":"spot","hourly_price":"1280"}]},
+ {"cloud":"lambdalabs","shade_instance_type":"A100","hourly_price":129,"num_gpus":1,"gpu_type":"A100",
+  "configuration":{"gpu_type":"A100","num_gpus":1,"vram_per_gpu_in_gb":40},
+  "availability":[{"region":"us-south-1","display_name":"US South 1","available":true,"rental_type":"on_demand","hourly_price":"129"}]}
+]}

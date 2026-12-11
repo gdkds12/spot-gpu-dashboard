@@ -1,0 +1,6 @@
+{"RequestId":"00000000-0000-0000-0000-000000000000","NextOffset":0,"Currency":"USD",
+ "SpotPrices":{"SpotPriceType":[
+  {"ZoneId":"ap-southeast-1a","InstanceType":"ecs.gn7i-c8g1.2xlarge","IoOptimized":"optimized","Timestamp":"2026-12-11T08:00:00Z","NetworkType":"vpc","SpotPrice":0.52,"OriginPrice":2.6},
+  {"ZoneId":"ap-southeast-1a","InstanceType":"ecs.gn7i-c8g1.2xlarge","IoOptimized":"optimized","Timestamp":"2026-12-11T09:00:00Z","NetworkType":"vpc","SpotPrice":0.61,"OriginPrice":2.6},
+  {"ZoneId":"ap-southeast-1b","InstanceType":"ecs.gn7i-c8g1.2xlarge","IoOptimized":"optimized","Timestamp":"2026-12-11T09:00:00Z","NetworkType":"vpc","SpotPrice":0.55,"OriginPrice":2.6}
+ ]}}

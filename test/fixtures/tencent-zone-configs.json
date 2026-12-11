@@ -1,0 +1,9 @@
+{"spot":{"Response":{"InstanceTypeQuotaSet":[
+  {"Status":"SELL","Zone":"ap-singapore-3","InstanceType":"GN7.2XLARGE32","InstanceChargeType":"SPOTPAID","InstanceFamily":"GN7","Gpu":1,"GpuCount":1.0,"Externals":{},"Price":{"UnitPrice":1.2,"UnitPriceDiscount":0.36,"ChargeUnit":"HOUR","Discount":30.0}},
+  {"Status":"SELL","Zone":"ap-singapore-4","InstanceType":"GN7.2XLARGE32","InstanceChargeType":"SPOTPAID","InstanceFamily":"GN7","Gpu":1,"GpuCount":1.0,"Externals":{},"Price":{"UnitPrice":1.2,"UnitPriceDiscount":0.33,"ChargeUnit":"HOUR","Discount":27.5}},
+  {"Status":"SELL","Zone":"ap-singapore-3","InstanceType":"GN7vw.2XLARGE32","InstanceChargeType":"SPOTPAID","InstanceFamily":"GN7vw","Gpu":0,"GpuCount":0.25,"Externals":{},"Price":{"UnitPrice":0.5,"UnitPriceDiscount":0.15,"ChargeUnit":"HOUR"}},
+  {"Status":"SELL","Zone":"ap-singapore-3","InstanceType":"S5.LARGE8","InstanceChargeType":"SPOTPAID","InstanceFamily":"S5","Gpu":0,"GpuCount":0.0,"Externals":{},"Price":{"UnitPrice":0.1,"UnitPriceDiscount":0.02,"ChargeUnit":"HOUR"}}
+ ],"RequestId":"00000000-0000-0000-0000-000000000000"}},
+ "ondemand":{"Response":{"InstanceTypeQuotaSet":[
+  {"Status":"SELL","Zone":"ap-singapore-4","InstanceType":"GN7.2XLARGE32","InstanceChargeType":"POSTPAID_BY_HOUR","InstanceFamily":"GN7","Gpu":1,"GpuCount":1.0,"Externals":{},"Price":{"UnitPrice":1.2,"UnitPriceDiscount":1.2,"ChargeUnit":"HOUR","Discount":100.0}}
+ ],"RequestId":"00000000-0000-0000-0000-000000000001"}}}
