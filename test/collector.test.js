@@ -1,6 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { jobsFromConfig, buildBody, DEFAULT_PROVIDERS, main } from '../collector/collect.mjs';
+import { jobsFromConfig, buildBody, DEFAULT_PROVIDERS, main, loadEnvFile } from '../collector/collect.mjs';
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import worker from '../src/index.js';
 
 test('공급자 설정: 기본은 AWS·GCP 꺼짐, azure는 계열별로 펼침', () => {
@@ -72,4 +75,18 @@ test('수집기 dry-run: 키 없는 공급자는 건너뜀, 네트워크 실패�
   assert.match(logs[0], /aws\s+skipped/);
   assert.match(logs[1], /runpod\s+skipped/);
   assert.match(logs[2], /vast\s+error/);
+});
+
+test('.env 읽기: 빈 값·따옴표·주석 처리, 이미 있는 값은 그대로, 파일이 없어도 동작', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'envtest-'));
+  const file = join(dir, '.env');
+  writeFileSync(file, '# 주석\nRUNPOD_API_KEY=abc123\nVAST_API_KEY=\nSALAD_ORGANIZATION="my org"\nPROVIDERS=vast # 메모\nINGEST_TOKEN=from-file\n');
+  const env = { INGEST_TOKEN: 'already-set' };
+  assert.equal(loadEnvFile(file, env), 4);
+  assert.equal(env.RUNPOD_API_KEY, 'abc123');
+  assert.equal(env.VAST_API_KEY, '');
+  assert.equal(env.SALAD_ORGANIZATION, 'my org');
+  assert.equal(env.PROVIDERS, 'vast');
+  assert.equal(env.INGEST_TOKEN, 'already-set');
+  assert.equal(loadEnvFile(join(dir, 'none.env'), env), 0);
 });

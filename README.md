@@ -39,7 +39,7 @@ Worker는 받은 가격 목록을 다시 파싱하지 않고 그대로 저장·�
 | 공급자 | 기본 | 무엇을 | 키 | 비고 |
 |---|---|---|---|---|
 | Azure | 켜짐 | Spot VM (NC·ND·NV 계열) | 없음 | 같은 응답의 온디맨드 가격으로 할인율 계산. Linux만. `azure:NC`처럼 계열 하나만 고를 수 있음 |
-| Oracle | 켜짐 | 선점형 GPU | 없음 | 선점형은 P100·V100만, 가격은 온디맨드의 50%로 계산 |
+| Oracle | 켜짐 | 선점형 GPU | 없음 | 선점형은 P100·V100만, 가격은 온디맨드의 50%로 계산. 가격표 이름에 GPU 모델이 없어 부품 번호로 고름 (아래 "Oracle 부품 번호" 참고) |
 | Vast.ai | 켜짐 | 인터럽터블(입찰) | 문서상 필요, 없으면 키 없이 시도 | GPU·수량·국가별 최저 입찰가만 저장 |
 | Verda (옛 DataCrunch) | 켜짐 | 위치별 스팟 가격 | OAuth 클라이언트 키 | 없으면 키 없이 한 번 시도 |
 | Runpod | 켜짐 | 커뮤니티·시큐어 온디맨드 | API 키 | 스팟 Pod는 종료됨. 화면에서 '온디맨드 포함'을 켤 때만 보임. 키가 없으면 건너뜀 |
@@ -78,6 +78,17 @@ Worker는 받은 가격 목록을 다시 파싱하지 않고 그대로 저장·�
 
 이 중 API가 생기면 `src/providers/`에 같은 모양의 파일을 하나 추가하고 `collector/collect.mjs`의 목록에 한 줄 넣으면 됩니다.
 
+### Oracle 부품 번호
+
+OCI 공개 가격표 API의 GPU 항목 이름에는 GPU 모델이 없습니다. 그래서 `src/providers/oracle.js`는 이름 대신 부품 번호로 고릅니다.
+
+| 부품 번호 | 가격표 이름 | GPU (셰이프) | 온디맨드 (2026-12 가격표 기준) |
+| --- | --- | --- | --- |
+| B88518 | Compute - GPU Standard - X7 | P100 (VM.GPU2) | $1.275/GPU·시간 |
+| B89734 | GPU Standard - V2 | V100 (VM.GPU3) | $2.95/GPU·시간 |
+
+근거: OCI의 선점형 GPU는 VM.GPU2(P100)와 VM.GPU3(V100)뿐이고, Oracle이 GTC 2019에서 발표한 가격표(S91026)에 P100은 "GPU" $1.275/GPU·시간, V100은 "GPU V2"로 나옵니다. X7 항목의 $1.275가 P100 가격과 같고, V2는 V100 세대의 이름입니다. Oracle이 부품 번호를 바꾸면 수집이 "실패"로 표시되니 이 표를 고치면 됩니다.
+
 ## 1. Cloudflare 배포 (한 번만)
 
 필요한 것: Cloudflare 계정, 아무 PC의 Node.js 20 이상 (서버에서 해도 됩니다).
@@ -113,7 +124,7 @@ nano collector/.env                    # INGEST_URL, INGEST_TOKEN, PROVIDERS, �
 한 번 돌려 보기:
 
 ```bash
-npm run collect:dry                    # 받기만 하고 보내지 않음 (DRY_RUN=1)
+npm run collect:dry                    # 받기만 하고 보내지 않음 (DRY_RUN=1). collector/.env가 있으면 그 키를 읽고, 없어도 돎
 npm run collect                        # 실제로 보내기 → 대시보드에서 확인
 ```
 

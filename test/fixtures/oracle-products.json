@@ -1,4 +1,6 @@
 {"items":[
- {"partNumber":"B88514","displayName":"Compute - GPU Standard - X7 - Nvidia Tesla V100","metricName":"GPU Per Hour","serviceCategory":"Compute - GPU","currencyCodeLocalizations":[{"currencyCode":"USD","prices":[{"model":"PAY_AS_YOU_GO","value":2.95}]}]},
- {"partNumber":"B88517","displayName":"Compute - GPU Standard - A10","metricName":"GPU Per Hour","serviceCategory":"Compute - GPU","currencyCodeLocalizations":[{"currencyCode":"USD","prices":[{"model":"PAY_AS_YOU_GO","value":2.0}]}]}
+ {"partNumber":"B88518","displayName":"Compute - GPU Standard - X7","metricName":"GPU Per Hour","serviceCategory":"Compute - GPU","currencyCodeLocalizations":[{"currencyCode":"USD","prices":[{"model":"PAY_AS_YOU_GO","value":1.275}]}]},
+ {"partNumber":"B89734","displayName":"GPU Standard - V2","metricName":"GPU Per Hour","serviceCategory":"Compute - GPU","currencyCodeLocalizations":[{"currencyCode":"USD","prices":[{"model":"PAY_AS_YOU_GO","value":2.95}]}]},
+ {"partNumber":"B88517","displayName":"Compute - GPU Standard - A10","metricName":"GPU Per Hour","serviceCategory":"Compute - GPU","currencyCodeLocalizations":[{"currencyCode":"USD","prices":[{"model":"PAY_AS_YOU_GO","value":2.0}]}]},
+ {"partNumber":"B88513","displayName":"Compute - Virtual Machine Standard - X7","metricName":"OCPU Per Hour","serviceCategory":"Compute - Virtual Machine","currencyCodeLocalizations":[{"currencyCode":"USD","prices":[{"model":"PAY_AS_YOU_GO","value":0.0638}]}]}
 ]}

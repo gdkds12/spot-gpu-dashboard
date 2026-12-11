@@ -83,7 +83,7 @@ const md = (n) => readFileSync(new URL(`./fixtures/${n}`, import.meta.url), 'utf
 test('Beam: 스팟 표만, last 행 제외, 온디맨드 짝짓기, spot 표시 칸은 비교값에서 제외', () => {
   const { offers, stale } = beamOffersFromMarkdown(md('beam-pricing.md'), T);
   assert.equal(stale, 1);
-  assert.deepEqual(offers.map((x) => x.gpu_model).sort(), ['A100 80GB', 'B300', 'H100', 'L40S', 'V100']);
+  assert.deepEqual(offers.map((x) => x.gpu_model).sort(), ['A100 40GB', 'A100 80GB', 'B300', 'H100', 'L40S', 'V100']);
   const h100 = offers.find((x) => x.gpu_model === 'H100');
   assert.equal(h100.gpu_count, 8);
   assert.equal(h100.price_per_gpu_hr, 1.2);
@@ -92,6 +92,19 @@ test('Beam: 스팟 표만, last 행 제외, 온디맨드 짝짓기, spot 표시 
   assert.equal(offers.find((x) => x.gpu_model === 'B300').ondemand_hr, null);
   assert.equal(offers.find((x) => x.gpu_model === 'V100').vram_gb, 16);
   assert.ok(offers.every((x) => x.provider === 'beam' && x.price_type === 'spot'));
+});
+
+test('Beam: VRAM 칸이 빈 온디맨드 행이 같은 이름의 용량 있는 행을 덮어쓰지 않음', () => {
+  const { offers } = beamOffersFromMarkdown(md('beam-pricing.md'), T);
+  const a100 = offers.find((x) => x.gpu_model === 'A100 40GB');
+  assert.equal(a100.ondemand_hr, 1.97); // 빈 칸 "A100" 행의 $1.71이 아님
+  assert.equal(a100.savings_pct, 49);
+  // 순서를 바꿔도(빈 행이 먼저) 같은 결과
+  const swapped = md('beam-pricing.md').replace('| A100 40GB | 40 GB | 1 | from $1.97/hr |\n', '').replace('| A100 | | 1 | from $1.71/hr |\n', '| A100 | | 1 | from $1.71/hr |\n| A100 40GB | 40 GB | 1 | from $1.97/hr |\n');
+  assert.equal(beamOffersFromMarkdown(swapped, T).offers.find((x) => x.gpu_model === 'A100 40GB').ondemand_hr, 1.97);
+  // 용량 있는 행이 없으면 빈 행 값을 그대로 씀
+  const onlyGeneric = md('beam-pricing.md').replace('| A100 40GB | 40 GB | 1 | from $1.97/hr |\n', '');
+  assert.equal(beamOffersFromMarkdown(onlyGeneric, T).offers.find((x) => x.gpu_model === 'A100 40GB').ondemand_hr, 1.71);
 });
 
 test('Beam: 가격 칸 읽기', () => {

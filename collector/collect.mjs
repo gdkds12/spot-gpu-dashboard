@@ -2,6 +2,8 @@
 // 서버 cron에서 매시간 실행하는 수집기 (Node 20.6 이상).
 // 각 클라우드 가격을 받아 정규화한 뒤, Worker의 /api/ingest로 보냅니다.
 // 실행: node --env-file=collector/.env collector/collect.mjs
+// collector/.env가 있으면 스스로도 읽으므로 --env-file 없이 실행해도 됩니다 (이미 있는 환경 변수는 덮어쓰지 않음).
+import { existsSync, readFileSync } from 'node:fs';
 import { AZURE_FAMILIES } from '../src/providers/azure.js';
 import { summarize } from '../src/store.js';
 
@@ -37,6 +39,27 @@ export function jobsFromConfig(value = DEFAULT_PROVIDERS) {
     else throw new Error(`알 수 없는 공급자: ${name} (가능: ${Object.keys(MODULES).join(', ')})`);
   }
   return [...new Set(jobs)];
+}
+
+/**
+ * KEY=VALUE 형식의 .env 파일을 읽어 env에 없는 키만 채웁니다. 파일이 없으면 아무것도 하지 않습니다.
+ * 반환값: 새로 채운 키 개수 (파일이 없으면 0)
+ */
+export function loadEnvFile(path, env = process.env) {
+  if (!existsSync(path)) return 0;
+  let n = 0;
+  for (const raw of readFileSync(path, 'utf8').split(/\r?\n/)) {
+    const m = raw.match(/^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$/);
+    if (!m) continue;
+    let value = m[2].trim();
+    const q = value[0];
+    if ((q === '"' || q === "'") && value.lastIndexOf(q) > 0) value = value.slice(1, value.lastIndexOf(q));
+    else value = value.replace(/\s+#.*$/, '');
+    if (env[m[1]] !== undefined) continue;
+    env[m[1]] = value;
+    n++;
+  }
+  return n;
 }
 
 /** 수집 결과 → ingest 본문(첫 줄 메타 JSON, 둘째 줄 offer 배열) */
@@ -105,5 +128,6 @@ export async function main(env = process.env) {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
+  loadEnvFile(new URL('./.env', import.meta.url));
   main().then((failed) => { process.exitCode = failed ? 1 : 0; }, (e) => { console.error(e.message); process.exitCode = 2; });
 }

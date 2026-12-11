@@ -100,11 +100,17 @@ test('Verda: 위치별 스팟 가격, CPU 인스턴스 제외', () => {
   assert.equal(offers[0].savings_pct, 60);
 });
 
-test('Oracle: P100/V100만 선점형 50%', () => {
+test('Oracle: 부품 번호로 P100(X7)·V100(V2)만 골라 선점형 50%', () => {
   const offers = oracleOffersFromProducts(JSON.parse(fx('oracle-products.json')), T);
-  assert.equal(offers.length, 1);
-  assert.equal(offers[0].gpu_model, 'V100');
-  assert.equal(offers[0].price_hr, 1.475);
+  assert.equal(offers.length, 2);
+  const p100 = offers.find((x) => x.gpu_model === 'P100');
+  const v100 = offers.find((x) => x.gpu_model === 'V100');
+  assert.equal(p100.price_hr, 0.6375);
+  assert.equal(p100.ondemand_hr, 1.275);
+  assert.equal(p100.instance, 'VM.GPU2 (B88518)');
+  assert.equal(v100.price_hr, 1.475);
+  assert.equal(v100.instance, 'VM.GPU3 (B89734)');
+  assert.ok(offers.every((x) => x.vram_gb === 16 && x.savings_pct === 50));
 });
 
 test('시간별 요약: 최저가·중앙값, 나눠 쓰는 GPU 제외', () => {

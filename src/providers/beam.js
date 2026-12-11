@@ -59,15 +59,23 @@ export function beamOffersFromMarkdown(md, fetchedAt) {
   if (!spot.length) throw new Error('Beam 가격 페이지에서 스팟 표를 읽지 못함 (페이지 형식이 바뀐 것 같습니다)');
   const keyOf = (r) => normalizeGpu(gpuLabel(r)).model;
   // 온디맨드 표에서 'spot'으로 표시된 칸은 스팟 가격으로 대신 채운 값이라 비교값으로 쓰지 않습니다.
+  // "A100"처럼 VRAM 칸이 빈 행도 정규화하면 "A100 40GB"와 같은 이름이 됩니다.
+  // 용량이 확실한 행(이름이나 VRAM 칸에 용량이 있음)이 있으면 그 값을 쓰고, 빈 행으로 덮어쓰지 않습니다.
   const od = new Map();
-  for (const r of ondemand) if (!r.spot && r.kind === 'from') od.set(keyOf(r), r.price);
+  for (const r of ondemand) {
+    if (r.spot || r.kind !== 'from') continue;
+    const key = keyOf(r);
+    const specific = hasCapacity(r);
+    const prev = od.get(key);
+    if (!prev || (specific && !prev.specific)) od.set(key, { price: r.price, specific });
+  }
   const offers = [];
   let stale = 0;
   for (const r of spot) {
     if (r.kind === 'last') { stale++; continue; }
     const { model, vram } = normalizeGpu(gpuLabel(r));
     const count = r.count || 1;
-    const odPer = od.get(model);
+    const odPer = od.get(model)?.price;
     offers.push(makeOffer({
       provider: 'beam', instance: r.count ? `${r.name} ×${r.count}` : r.name, gpu_model: model, gpu_count: count,
       vram_gb: r.vram ?? vram, region: 'Beam', price_type: 'spot', price_hr: r.price * count,
@@ -77,6 +85,8 @@ export function beamOffersFromMarkdown(md, fetchedAt) {
   }
   return { offers, stale };
 }
+
+const hasCapacity = (r) => Boolean(r.vram) || /\d+\s*GB/i.test(r.name);
 
 // "A100" + 80 GB처럼 이름에 용량이 없으면 VRAM 칸을 붙여 정규화합니다.
 function gpuLabel(r) {
